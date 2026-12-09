@@ -1,0 +1,72 @@
+---
+import Page from '../layouts/Page.astro';
+import { CONTACT_EMAIL } from '../consts';
+---
+
+<Page title="Services | MCP Labs" description="Agent-readiness audit, implementation and monitoring for startups and businesses.">
+	<p class="tag">Services</p>
+	<h1>Three steps, each one a decision point.</h1>
+	<p class="lede">
+		We start with an audit, implement only what the audit justifies, and keep watching as agents and
+		standards change. Scope and price are agreed after the audit, not before, so you pay for work that
+		your site actually needs.
+	</p>
+
+	<div class="card">
+		<p class="tag">Step 1 · Audit</p>
+		<h3>Agent-Readiness Audit</h3>
+		<p>A written report on how agents reach, read, understand and act on your site.</p>
+		<ul>
+			<li>Hosted scan plus a second scanner, both saved as evidence</li>
+			<li>Hand checks of robots.txt, sitemap, rendered HTML and AI-crawler rules</li>
+			<li>One real customer task answered by an agent from your live site, with every missing fact logged</li>
+			<li>Ranked fix list: impact, effort, and which checks do not apply to you, with the reason</li>
+		</ul>
+	</div>
+
+	<div class="card">
+		<p class="tag">Step 2 · Implement</p>
+		<h3>Readiness Implementation</h3>
+		<p>We make the agreed changes in your codebase, one reviewed phase at a time.</p>
+		<ul>
+			<li>Access and crawler policy, Content Signals, sitemap, structured data</li>
+			<li><code>llms.txt</code> and Markdown copies of real pages, generated from your content where possible</li>
+			<li>Discovery files only for services that work (an API catalog, an MCP card, skills)</li>
+			<li>Re-scan, repeat the real task, and a before-and-after report</li>
+		</ul>
+	</div>
+
+	<div class="card">
+		<p class="tag">Step 3 · Monitor</p>
+		<h3>Monitoring and Retainer</h3>
+		<p>Agents and standards change. We check, so you don't have to.</p>
+		<ul>
+			<li>Monthly rescan and repeat of the real task</li>
+			<li>Review of AI-crawler access in your logs, where you share them</li>
+			<li>Alerts when a change breaks access, a Markdown route, or a documented action</li>
+			<li>A short note on which standards moved and what, if anything, to change</li>
+		</ul>
+	</div>
+
+	<h2>Is this for you?</h2>
+	<p><strong>Good fit:</strong> a business with a site that customers find and contact, a product or service with a clear offer, and someone who can ship changes.</p>
+	<p>
+		<strong>Not yet:</strong> if you have little traffic and no offer yet, agent work will not fix that
+		(it helps a business that already works to be found and used). If you have no API and none planned,
+		we will say so and skip the API work. In that case, start with the basics in step 1 and your content.
+	</p>
+
+	<h2>What we will not do</h2>
+	<ul>
+		<li>Publish claims or files for services that do not run</li>
+		<li>Invent case studies, client names, prices or testimonials</li>
+		<li>Take actions on your accounts or send messages on your behalf without an explicit yes</li>
+		<li>Weaken security to lift a score</li>
+	</ul>
+
+	<h2>Start the conversation</h2>
+	<p>
+		Send us your site address and the one question you most want an agent to answer about your business.
+	</p>
+	<p><a class="cta" href={`mailto:${CONTACT_EMAIL}?subject=Agent-readiness%20audit`}>Request an audit</a></p>
+</Page>

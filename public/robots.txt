@@ -1,0 +1,12 @@
+# robots.txt for MCP Labs (working domain: replace example.com before launch)
+#
+# Content-Signal states preferences for AI use. It does not enforce them.
+# ai-train=no is a PLACEHOLDER default. The business owner must confirm it.
+# Named user-agent groups replace the * group, so if you add one, repeat the
+# Content-Signal line inside it as well.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://example.com/sitemap-index.xml

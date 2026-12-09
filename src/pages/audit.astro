@@ -1,0 +1,56 @@
+---
+import Page from '../layouts/Page.astro';
+import { CONTACT_EMAIL } from '../consts';
+---
+
+<Page title="Free first look | MCP Labs" description="Check your site's agent readiness yourself in about ten minutes, with free public tools and curl.">
+	<p class="tag">Free first look</p>
+	<h1>Check your site the way an agent does.</h1>
+	<p class="lede">
+		You can get a useful first picture in about ten minutes with free tools. Run them, keep the output,
+		and then decide whether you want us to go deeper.
+	</p>
+
+	<h2>1 · Run a hosted scan</h2>
+	<p>
+		Use Cloudflare's free scanner at <code>isitagentready.com</code>. It returns a level from 0 to 5 and
+		a result per check. Enter your site and keep the results page.
+	</p>
+
+	<h2>2 · Run a second opinion in your terminal</h2>
+	<p>
+		<code>ax</code> is the CLI from ora, a separate company. It gives a 0–100 score and a ranked list of
+		fixes. Its score is not comparable to Cloudflare's level.
+	</p>
+	<pre><code>{`npx ax audit https://your-site.example --json > audit.json`}</code></pre>
+
+	<h2>3 · Check the basics by hand</h2>
+	<pre><code>{`SITE=https://your-site.example
+
+curl -sI  $SITE/robots.txt                 # expect 200, text/plain
+curl -s   $SITE/robots.txt                 # look for AI-crawler rules and Content-Signal
+curl -sI  $SITE/sitemap-index.xml          # expect 200
+curl -s   $SITE/ | head -c 400             # do you see real sentences, not an empty shell?
+curl -s   $SITE/ | grep -c 'application/ld+json'`}</code></pre>
+
+	<h2>4 · Ask a real question</h2>
+	<p>
+		Pick one question a customer would ask an agent, such as "does this company serve my town, and what
+		does a typical job cost?" Ask an AI assistant that can browse your site. Write down every fact it
+		could not find on your site. Those gaps are the most valuable findings, and no scanner will show them.
+	</p>
+
+	<h2>How to read the results</h2>
+	<ul>
+		<li>A scanner score is a diagnostic, not a certificate. Failing checks are not always relevant to your business.</li>
+		<li>Some checks are for APIs, logins, MCP servers or shops. If you have none, they should not count against you.</li>
+		<li>Scanners cannot see your content quality, your prices or whether your forms work. Your real task can.</li>
+	</ul>
+
+	<h2>Want us to do it properly?</h2>
+	<p>
+		We will run the same checks, the hand checks and the real task, and send a written report with a
+		ranked fix list you can act on or hand to your developers.
+	</p>
+	<p><a class="cta" href={`mailto:${CONTACT_EMAIL}?subject=Agent-readiness%20audit`}>Request a written audit</a></p>
+</Page>
