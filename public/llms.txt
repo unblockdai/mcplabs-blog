@@ -1,0 +1,22 @@
+# MCP Labs
+
+> MCP Labs is an agent-readiness consultancy for startups and businesses. We audit how AI agents read,
+> understand and act on a website, fix the gaps in small reviewed steps, and verify with a real agent task.
+> Services are scoped after an audit. We do not publish prices or case studies in this file.
+
+## Services
+
+- [Services](https://example.com/services): Agent-readiness audit, implementation and monitoring
+- [Free first look](https://example.com/audit): Checks anyone can run in about ten minutes
+
+## Playbook
+
+- [Agent-readiness playbook](https://example.com/blog/agent-readiness-playbook): Audit, fix, verify and monitor, with pitfalls
+
+## About
+
+- [About MCP Labs](https://example.com/about): Approach, principles and independence
+
+## Optional
+
+- [Blog index](https://example.com/blog): All playbook articles

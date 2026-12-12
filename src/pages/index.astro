@@ -1,50 +1,89 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Page from '../layouts/Page.astro';
+import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL } from '../consts';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Page title="MCP Labs: Make your website ready for AI agents" description={SITE_DESCRIPTION}>
+	<script type="application/ld+json" set:html={JSON.stringify({
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: SITE_TITLE,
+		description: SITE_DESCRIPTION,
+		email: CONTACT_EMAIL,
+		url: Astro.site ? Astro.site.toString() : undefined,
+	})} />
+	<p class="tag">Agent-readiness consulting for startups and businesses</p>
+	<h1>Make your website ready for AI agents.</h1>
+	<p class="lede">
+		More of your customers will ask an AI agent to find, compare and contact a business for them. We
+		check how agents read, understand and act on your site, fix the gaps in small safe steps, and prove
+		it with a real agent task.
+	</p>
+	<p>
+		<a class="cta" href="/audit">Start with a free first look</a>
+		<a class="cta secondary" href="/services">See services</a>
+	</p>
+
+	<h2>Why this is becoming urgent</h2>
+	<p>
+		Cloudflare Radar scanned a filtered set of the 200,000 most visited domains in April 2026 (Cloudflare
+		blog, 17 Apr 2026). The findings show how far most sites are from agent-ready:
+	</p>
+	<ul>
+		<li><strong>78%</strong> of sites have a <code>robots.txt</code>, but most were written for search crawlers, not AI agents.</li>
+		<li><strong>4%</strong> declare AI usage preferences in <code>robots.txt</code> (Content Signals).</li>
+		<li><strong>3.9%</strong> serve Markdown when an agent asks for it.</li>
+		<li>Fewer than <strong>15</strong> sites publish MCP Server Cards or API Catalogs.</li>
+	</ul>
+	<p>
+		That is an opening for businesses that move early. It is also a risk: a site that looks ready but
+		fails when an agent acts on it does more harm than a quiet one.
+	</p>
+
+	<h2>What agents need, in order</h2>
+	<div class="card">
+		<p class="tag">1 · Access</p>
+		<p>Can the agent get in? <code>robots.txt</code>, sitemap, AI-crawler rules, no bot wall on real visitors.</p>
+	</div>
+	<div class="card">
+		<p class="tag">2 · Read</p>
+		<p>Is the real content in the HTML, and can a cheap, clean copy be fetched? No empty JavaScript shells.</p>
+	</div>
+	<div class="card">
+		<p class="tag">3 · Understand</p>
+		<p>Are your services, service areas, prices, hours and terms stated plainly, with structured data that matches the page?</p>
+	</div>
+	<div class="card">
+		<p class="tag">4 · Act</p>
+		<p>Where you choose, can an agent contact you, book, or call a documented API, with a clear consent rule?</p>
+	</div>
+
+	<h2>How we work</h2>
+	<pre><code>{`  1 AUDIT ──► 2 PRIORITISE ──► 3 FIX ──► 4 VERIFY ──► 5 MONITOR
+  scanner +    rank by impact   smallest   rescan +     monthly rescan,
+  curl +       skip what does   change per a real agent  alerts, re-run
+  a real       not apply        check      task         the real task
+  agent task`}</code></pre>
+	<p>
+		Every change is one reviewed step at a time. We rescan and then repeat the same real task, so the
+		result is measured by whether an agent can finish the job, not by a badge.
+	</p>
+
+	<h2>Our rules</h2>
+	<ul>
+		<li><strong>We only publish what you can back.</strong> A file that points at a dead endpoint makes agents fail.</li>
+		<li><strong>No score-chasing.</strong> A low score with a working task beats a perfect score with a broken one.</li>
+		<li><strong>You decide the policy.</strong> Whether AI companies may train on your content, and which actions an agent may take, are business choices.</li>
+		<li><strong>We never weaken security</strong> (bot protection, captchas, logins) to raise a score.</li>
+	</ul>
+
+	<h2>Start here</h2>
+	<p>
+		Run the free first look yourself in about ten minutes, or ask us for a written audit with a ranked
+		fix list.
+	</p>
+	<p>
+		<a class="cta" href="/audit">Free first look</a>
+		<a class="cta secondary" href={`mailto:${CONTACT_EMAIL}`}>Ask for a written audit</a>
+	</p>
+</Page>

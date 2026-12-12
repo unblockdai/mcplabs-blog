@@ -1,0 +1,91 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style is:global>
+			.prose {
+				max-width: 720px;
+				margin: 0 auto;
+			}
+			.prose h1 {
+				margin-top: 0.5em;
+			}
+			.prose h2 {
+				margin-top: 1.5em;
+				font-size: 1.8em;
+			}
+			.lede {
+				font-size: 1.15em;
+				color: rgb(var(--gray-dark));
+			}
+			.cta {
+				display: inline-block;
+				margin: 0.5em 0.5em 0.5em 0;
+				padding: 0.6em 1.2em;
+				border-radius: 8px;
+				background: var(--accent);
+				color: #fff;
+				text-decoration: none;
+			}
+			.cta.secondary {
+				background: transparent;
+				color: var(--accent);
+				border: 2px solid var(--accent);
+			}
+			.card {
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+				padding: 1.25em 1.5em;
+				margin: 1em 0;
+				background: #fff;
+			}
+			.card h3 {
+				margin-top: 0;
+			}
+			.tag {
+				font-size: 0.75em;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--accent);
+			}
+			pre {
+				background: rgb(var(--gray-light));
+				font-size: 0.8em;
+				overflow-x: auto;
+				line-height: 1.4;
+			}
+			table {
+				font-size: 0.85em;
+				border-collapse: collapse;
+			}
+			th,
+			td {
+				text-align: left;
+				padding: 0.4em 0.6em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				vertical-align: top;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article class="prose">
+				<slot />
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

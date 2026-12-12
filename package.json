@@ -1,6 +1,6 @@
 {
   "name": "mcplabs-blog",
-  "description": "Build a personal website, blog, or portfolio with Astro.",
+  "description": "MCP Labs: agent-readiness consulting website (Astro on Cloudflare Workers).",
   "cloudflare": {
     "label": "Astro Framework Starter",
     "products": [
